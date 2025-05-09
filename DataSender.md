@@ -1,0 +1,1 @@
+The DataSender class takes json data in a certain format and sends the contained information to the CoreOptimizer backend. Depending on the type of information (truck-drivers, trucks, trailers), different endpoints are addressed.
