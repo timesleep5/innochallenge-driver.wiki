@@ -1,24 +1,28 @@
-### Hauptprogramm: Transkriptions- und Datenverarbeitungsprozess
+### Transcriptor Process
 
-#### Ablauf
-1. **Factory-Initialisierung**:
-   - Ein `PitchFactory`-Objekt wird erstellt, das verschiedene Komponenten bereitstellt:
-     - `SoundFileProvider`: Liefert den Pfad zur Audiodatei.
-     - `Transcriptor`: Führt die Transkription der Audiodatei durch.
-     - `DataExtractor`: Extrahiert relevante Daten aus dem transkribierten Text.
-     - `DataValidator`: Validiert die extrahierten Daten.
-     - `DataSender`: Sendet die validierten Daten an einen Zielserver.
+#### Purpose
+The `Transcriptor` handles the transcription of audio files by sending the file path to a transcription service and returning the transcribed text.
 
-2. **Prozessschritte**:
-   - **Dateipfad abrufen**: Der Pfad zur Audiodatei wird vom `SoundFileProvider` abgerufen.
-   - **Transkription**: Der `Transcriptor` transkribiert die Audiodatei.
-   - **Datenextraktion**: Der `DataExtractor` extrahiert relevante Informationen aus dem transkribierten Text.
-   - **Validierung**: Der `DataValidator` überprüft die extrahierten Daten.
-   - **Datenübertragung**: Wenn die Daten gültig sind, werden sie mit dem `DataSender` übertragen.
+---
 
-3. **Fehlerbehandlung**:
-   - Bei einem HTTP-Fehler während der Datenübertragung wird der Fehler ausgegeben und das Programm beendet.
-   - Wenn die Datenvalidierung fehlschlägt, wird eine Fehlermeldung ausgegeben und das Programm beendet.
+#### Workflow
+1. **Initialization**:
+   - The `Transcriptor` is initialized with the URL of the transcription service.
 
-#### Beispielausgabe
-- Erfolgreiche Verarbeitung:
+2. **Transcription**:
+   - The `transcribe(file_path: str)` method:
+     - Constructs the request URL using the provided file path.
+     - Sends a POST request to the transcription service.
+     - Processes the JSON response and extracts the transcription.
+
+3. **Error Handling**:
+   - **`FileNotFoundError`**: Raised if the specified file cannot be found.
+   - **`HTTPError`**: Raised if the request to the transcription service fails.
+
+---
+
+#### Example
+```python
+transcriptor = Transcriptor("http://127.0.0.1:8000/v1/speech/transcribe")
+transcription = transcriptor.transcribe("./path/to/audio.wav")
+print(transcription)
